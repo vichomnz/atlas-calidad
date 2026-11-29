@@ -58,7 +58,7 @@ jobs:
           fetch-depth: 0 # SonarQube necesita el historial completo
       - name: Encender la base de datos de pruebas
         run: docker compose up -d --wait atlas-postgres-et
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -103,7 +103,7 @@ jobs:
             sleep 2
           done
           echo "El frontend no respondió a tiempo" && exit 1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       # --- Sistema + aceptación + accesibilidad (Playwright) ---
